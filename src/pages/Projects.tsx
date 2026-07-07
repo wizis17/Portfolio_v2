@@ -26,11 +26,11 @@ const Projects = () => {
   const projects = [
     {
       id: 1,
-      title: "E-commerce ",
-      description: "a full-stack eCommerce web application designed to provide a seamless online shopping experience.",
-      image: "/uploads/project_1.jpg",
-      tags: ["React", "TypeScript", "PostgreSQL"],
-      code: "https://github.com/wizis17/TwelveAM",
+      title: "Flux. Store ",
+      description: "A full-stack e-commerce storefront and admin dashboard for a football jersey brand, built with Next.js 14, TypeScript, and Supabase. Ships with dual payments — Stripe for cards and Bakong KHQR for Cambodian QR payments — plus Telegram order notifications and a size × color variant matrix.",
+      image: "/uploads/project_1.png",
+      tags: ["TypeScript", "PLpgSQL"],
+      code: "https://github.com/wizis17/MY-STORE_v2",
       category: "web"
     },
     {
@@ -89,13 +89,30 @@ const Projects = () => {
     },
     {
       id: 8,
-      title: "Convert word-file to PDF",
-      description: "A Python script that converts Word documents to PDF format using telegram-bot and pdfkit libraries.",
+      title: "SpecStream — Blueprint & Spec Sheet Segmenter",
+      description: "layout-aware PDF document parser designed specifically for technical datasheets, blueprints, and engineering spec sheets. Standard PDF extractors flatten nested structures and read text in simple stream order, causing text to bleed across columns and rows. ",
       image: "/uploads/project_2.png",
-      tags: ["Python", "Telegram Bot", "PDF"],
-      code: "https://github.com/wizis17/CONVERTED_PDF",
-      category: "ai"
+      tags: ["Python", "JavaScript", "PDF"],
+      code: "https://github.com/wizis17/SpecStream",
+      category: "OS"
     },
+    {
+      id: 9,
+      title: "StudyBrain",
+      description: "an AI-powered study web app where you create lessons, upload study files, and chat with an assistant that answers from your documents.",
+      image: "/uploads/project_9.png",
+      tags: ["TypeScript", "JavaScript", "AI API"],
+      code: "https://github.com/wizis17/2_brains",
+      category: "AI"
+    },
+    { id: 10,
+      title: "E-commerce ",
+      description: "a full-stack eCommerce web application designed to provide a seamless online shopping experience.",
+      image: "/uploads/project_10.jpg",
+      tags: ["React", "TypeScript", "PostgreSQL"],
+      code: "https://github.com/wizis17/TwelveAM",
+      category: "web"
+    }
   ];
 
   const getIcon = (category: string) => {
@@ -129,6 +146,7 @@ const Projects = () => {
     { id: "all", name: "All Projects" },
     { id: "web", name: "Web Development" },
     { id: "ai", name: "AI & ML" },
+    { id: "OS", name: "Open source"}
   ];
 
   return (

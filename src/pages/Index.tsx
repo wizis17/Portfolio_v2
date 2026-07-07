@@ -13,12 +13,12 @@ const Index = () => {
 
   const featuredProjects = [
     {
-      title: "E-commerce",
-      description: "a full-stack eCommerce web application designed to provide a seamless online shopping experience.",
-      image: "/uploads/project_1.jpg",
-      tags: ["React", "TypeScript", "PHP"],
+      title: "Flux. Store ",
+      description: "A full-stack e-commerce storefront and admin dashboard for a football jersey brand, built with Next.js 14, TypeScript, and Supabase. Ships with dual payments — Stripe for cards and Bakong KHQR for Cambodian QR payments — plus Telegram order notifications and a size × color variant matrix.",
+      image: "/uploads/project_1.png",
+      tags: ["TypeScript", "PLpgSQL"],
       link: "/projects",
-      code: "https://github.com/wizis17/twelve_AM"
+      code: "https://github.com/wizis17/MY-STORE_v2"
     },
     {
       title: "Bobbie-Classroom",
@@ -29,12 +29,12 @@ const Index = () => {
       code: "https://github.com/wizis17/Bobbie-Classroom"
     },
     {
-      title: "Browser File Converter",
-      description: "A privacy-first, browser-based file converter that allows users to convert images, audio, video, and documents entirely on their local device.",
-      image: "/uploads/project_8.png",
-      tags: ["React", "TypeScript", "ffmpeg.wasm"],
+      title: "SpecStream — Blueprint & Spec Sheet Segmenter",
+      description: "layout-aware PDF document parser designed specifically for technical datasheets, blueprints, and engineering spec sheets. Standard PDF extractors flatten nested structures and read text in simple stream order, causing text to bleed across columns and rows. ",
+      image: "/uploads/project_2.png",
+      tags: ["Python", "JavaScript", "PDF"],
       link: "/projects",
-      code: "https://github.com/wizis17/Converter"
+      code: "https://github.com/wizis17/SpecStream"
     }
   ];
 
