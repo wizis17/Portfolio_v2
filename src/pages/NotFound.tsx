@@ -17,7 +17,7 @@ const NotFound = () => {
   }, [location.pathname]);
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-brand-dark p-4">
+    <div className="min-h-screen flex items-center justify-center bg-background p-4">
       <div className="glass-panel p-8 md:p-12 text-center max-w-md w-full">
         <motion.div
           initial={{ scale: 0.8, opacity: 0 }}
@@ -28,7 +28,7 @@ const NotFound = () => {
             stiffness: 120 
           }}
         >
-          <h1 className="text-8xl md:text-9xl font-bold text-[#00ff88] mb-4">404</h1>
+          <h1 className="text-8xl md:text-9xl font-bold text-foreground mb-4">404</h1>
           <h2 className="text-xl md:text-2xl font-bold mb-6">Page Not Found</h2>
           <p className="text-muted-foreground mb-8">
             The page you are looking for doesn't exist or has been moved.
@@ -36,7 +36,7 @@ const NotFound = () => {
 
           <div className="flex flex-col sm:flex-row justify-center items-center gap-4">
             <motion.div
-              whileHover={{ scale: 1.05, backgroundColor: "#8B5CF6" }}
+              whileHover={{ scale: 1.05, backgroundColor: "hsl(var(--foreground) / 0.85)" }}
               whileTap={{ scale: 0.95 }}
             >
               <Link
@@ -67,7 +67,7 @@ const NotFound = () => {
               <HoverCardTrigger asChild>
                 <motion.div 
                   className="inline-flex items-center cursor-help"
-                  whileHover={{ color: "#00d4ff" }}
+                  whileHover={{ color: "hsl(var(--foreground))" }}
                 >
                   <Info className="h-4 w-4 mr-1" />
                   <span>Why am I seeing this page?</span>

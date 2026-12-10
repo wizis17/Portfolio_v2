@@ -13,9 +13,14 @@ export default {
 	theme: {
 		container: {
 			center: true,
-			padding: '2rem',
+			padding: {
+				DEFAULT: '1.25rem',
+				md: '2rem'
+			},
 			screens: {
-				'2xl': '1400px'
+				sm: '640px',
+				md: '768px',
+				lg: '1024px'
 			}
 		},
 		extend: {
@@ -63,10 +68,11 @@ export default {
 					border: 'hsl(var(--sidebar-border))',
 					ring: 'hsl(var(--sidebar-ring))'
 				},
+				success: 'hsl(var(--success))',
 				brand: {
-					purple: '#00ff88',
-					dark: '#04070d',
-					light: '#f8f9fa'
+					purple: 'hsl(var(--foreground))',
+					dark: 'hsl(var(--background))',
+					light: 'hsl(var(--card))'
 				}
 			},
 			borderRadius: {
@@ -75,7 +81,7 @@ export default {
 				sm: 'calc(var(--radius) - 4px)'
 			},
 			fontFamily: {
-				sans: ['Share Tech Mono', 'JetBrains Mono', 'monospace'],
+				sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
 				mono: ['JetBrains Mono', 'monospace'],
 			},
 			keyframes: {

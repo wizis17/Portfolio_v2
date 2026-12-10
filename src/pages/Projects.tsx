@@ -25,6 +25,15 @@ const Projects = () => {
 
   const projects = [
     {
+      id: 11,
+      title: "DepGuard Scanner",
+      description: "A web-based dependency vulnerability scanner for Node.js projects. Upload package.json and package-lock.json, and DepGuard resolves every direct and transitive dependency, checks it against the OSV vulnerability database, and shows prioritized findings with severity, affected ranges, and fixed versions.",
+      image: "/uploads/project_11.svg",
+      tags: ["React", "TypeScript", "Express", "PostgreSQL", "Prisma"],
+      code: "https://github.com/wizis17/DepGuard-scanner",
+      category: "web"
+    },
+    {
       id: 1,
       title: "Flux. Store ",
       description: "A full-stack e-commerce storefront and admin dashboard for a football jersey brand, built with Next.js 14, TypeScript, and Supabase. Ships with dual payments — Stripe for cards and Bakong KHQR for Cambodian QR payments — plus Telegram order notifications and a size × color variant matrix.",
@@ -159,9 +168,6 @@ const Projects = () => {
             transition={{ duration: 0.5 }}
             className="text-center mb-16"
           >
-            <span className="hud-badge mb-4">
-              Portfolio
-            </span>
             <h1 className="text-4xl md:text-5xl font-bold mb-6">
               <AnimatedText text="My Projects" once />
             </h1>
@@ -177,7 +183,6 @@ const Projects = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.2 }}
-            whileHover={{ boxShadow: "0 10px 25px -5px rgba(0, 255, 136, 0.14)" }}
             className="mb-12"
           >
             <div className="flex flex-col md:flex-row gap-6 items-center justify-between glass-panel p-6">
@@ -192,10 +197,10 @@ const Projects = () => {
                       onClick={() => setFilter(category.id)}
                       whileHover={{ scale: 1.05 }}
                       whileTap={{ scale: 0.95 }}
-                      className={`px-3 py-1.5 text-xs font-medium uppercase tracking-[0.08em] [font-family:'Share_Tech_Mono',monospace] transition-colors [clip-path:polygon(0_6px,6px_0,calc(100%_-_6px)_0,100%_6px,100%_calc(100%_-_6px),calc(100%_-_6px)_100%,6px_100%,0_calc(100%_-_6px))] ${
+                      className={`px-3 py-1.5 rounded-md text-xs font-medium transition-colors ${
                         filter === category.id 
-                            ? "bg-[#00ff88]/16 text-[#00ff88] border border-[#00ff88]/55" 
-                            : "bg-[#081320] border border-[#385070] hover:border-[#00d4ff]/50 text-muted-foreground"
+                            ? "rounded-lg bg-secondary text-foreground border border-border" 
+                            : "rounded-lg bg-card border border-border hover:border-foreground/30 text-muted-foreground"
                       }`}
                     >
                       {category.name}
@@ -215,7 +220,7 @@ const Projects = () => {
                   placeholder="Search projects..."
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
-                  whileFocus={{ boxShadow: "0 0 0 2px rgba(0, 255, 136, 0.24)" }}
+                  whileFocus={{ boxShadow: "0 0 0 3px rgba(20, 18, 14, 0.06)" }}
                 />
               </div>
             </div>
@@ -248,7 +253,7 @@ const Projects = () => {
                     setFilter("all");
                     setSearchTerm("");
                   }}
-                  whileHover={{ scale: 1.05, backgroundColor: "#00ff88" }}
+                  whileHover={{ scale: 1.05, backgroundColor: "hsl(var(--foreground) / 0.85)" }}
                   whileTap={{ scale: 0.95 }}
                   className="mt-4 cyber-btn-primary inline-flex items-center px-4 py-2 text-sm font-medium"
                 >

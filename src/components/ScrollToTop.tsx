@@ -33,7 +33,7 @@ const ScrollToTop = () => {
       {isVisible && (
         <motion.button
           onClick={scrollToTop}
-          className="fixed bottom-6 right-6 z-50 p-3 border border-[#00ff88]/60 bg-[#051722] text-[#00ff88] shadow-[0_0_14px_rgba(0,255,136,0.28)]"
+          className="fixed bottom-6 right-6 z-50 p-3 rounded-lg border border-border bg-card text-foreground"
           initial={{ opacity: 0, scale: 0.8 }}
           animate={{ opacity: 1, scale: 1 }}
           exit={{ opacity: 0, scale: 0.8 }}

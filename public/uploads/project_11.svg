@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" font-family="Inter, ui-sans-serif, system-ui, sans-serif">
+  <rect width="1200" height="630" fill="#f4f3ef"/>
+
+  <!-- Brand -->
+  <g transform="translate(340 92)">
+    <path d="M28 0 L56 10 V34 C56 52 44 64 28 70 C12 64 0 52 0 34 V10 Z" fill="#121212"/>
+    <path d="M17 35 L25 43 L40 26" fill="none" stroke="#f4f3ef" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="78" y="34" font-size="38" font-weight="700" fill="#121212" letter-spacing="-1">DepGuard</text>
+    <text x="79" y="64" font-size="20" fill="#6b6762">Dependency vulnerability scanner</text>
+  </g>
+
+  <!-- Summary pills -->
+  <g transform="translate(90 222)" font-size="18" font-weight="600">
+    <rect width="150" height="44" rx="10" fill="#fbfaf7" stroke="#e2dfd8"/>
+    <circle cx="24" cy="22" r="6" fill="#cf222e"/>
+    <text x="40" y="28" fill="#121212">2 Critical</text>
+    <rect x="166" width="132" height="44" rx="10" fill="#fbfaf7" stroke="#e2dfd8"/>
+    <circle cx="190" cy="22" r="6" fill="#e16f24"/>
+    <text x="206" y="28" fill="#121212">3 High</text>
+    <rect x="314" width="160" height="44" rx="10" fill="#fbfaf7" stroke="#e2dfd8"/>
+    <circle cx="338" cy="22" r="6" fill="#bf8700"/>
+    <text x="354" y="28" fill="#121212">5 Moderate</text>
+  </g>
+
+  <!-- Findings table -->
+  <g transform="translate(90 298)">
+    <rect width="1020" height="252" rx="18" fill="#fbfaf7" stroke="#e2dfd8"/>
+    <g font-size="15" font-weight="600" fill="#8a857e" letter-spacing="1">
+      <text x="32" y="42">PACKAGE</text>
+      <text x="380" y="42">INSTALLED</text>
+      <text x="560" y="42">SEVERITY</text>
+      <text x="780" y="42">FIXED IN</text>
+    </g>
+    <line x1="0" y1="62" x2="1020" y2="62" stroke="#e2dfd8"/>
+
+    <g font-size="20" fill="#121212">
+      <text x="32" y="104" font-weight="600">lodash</text>
+      <text x="380" y="104" font-family="JetBrains Mono, ui-monospace, monospace" fill="#6b6762">4.17.15</text>
+      <rect x="560" y="82" width="104" height="32" rx="8" fill="#cf222e" fill-opacity="0.1"/>
+      <text x="577" y="104" font-size="16" font-weight="600" fill="#cf222e">Critical</text>
+      <text x="780" y="104" font-family="JetBrains Mono, ui-monospace, monospace" fill="#116329">4.17.21</text>
+      <line x1="0" y1="126" x2="1020" y2="126" stroke="#ece9e3"/>
+
+      <text x="32" y="168" font-weight="600">axios</text>
+      <text x="380" y="168" font-family="JetBrains Mono, ui-monospace, monospace" fill="#6b6762">0.21.0</text>
+      <rect x="560" y="146" width="80" height="32" rx="8" fill="#e16f24" fill-opacity="0.12"/>
+      <text x="577" y="168" font-size="16" font-weight="600" fill="#c4581a">High</text>
+      <text x="780" y="168" font-family="JetBrains Mono, ui-monospace, monospace" fill="#116329">0.21.2</text>
+      <line x1="0" y1="190" x2="1020" y2="190" stroke="#ece9e3"/>
+
+      <text x="32" y="230" font-weight="600">minimist</text>
+      <text x="380" y="230" font-family="JetBrains Mono, ui-monospace, monospace" fill="#6b6762">1.2.0</text>
+      <rect x="560" y="208" width="118" height="32" rx="8" fill="#bf8700" fill-opacity="0.12"/>
+      <text x="577" y="230" font-size="16" font-weight="600" fill="#9a6d00">Moderate</text>
+      <text x="780" y="230" font-family="JetBrains Mono, ui-monospace, monospace" fill="#116329">1.2.6</text>
+    </g>
+  </g>
+
+  <!-- OSV badge -->
+  <g transform="translate(902 112)">
+    <rect width="208" height="44" rx="22" fill="#fbfaf7" stroke="#e2dfd8"/>
+    <circle cx="26" cy="22" r="6" fill="#22c55e"/>
+    <text x="42" y="28" font-size="17" font-weight="500" fill="#4d4a45">Checked via OSV</text>
+  </g>
+</svg>
