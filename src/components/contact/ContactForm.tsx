@@ -90,7 +90,7 @@ const ContactForm = () => {
         <form onSubmit={handleSubmit} className="space-y-4">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className="space-y-1">
-              <label htmlFor="name" className="block text-sm font-medium text-white">Your Name</label>
+              <label htmlFor="name" className="block text-sm font-medium text-foreground">Your Name</label>
               <div className="relative">
                 <User className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground w-4 h-4 pointer-events-none" />
                 <motion.input
@@ -103,13 +103,13 @@ const ContactForm = () => {
                   disabled={isSubmitting}
                   className="hud-input w-full pl-10 pr-4 py-2.5 disabled:opacity-50 text-sm"
                   placeholder="John Doe"
-                  whileFocus={{ boxShadow: "0 0 0 2px rgba(0, 255, 136, 0.25)" }}
+                  whileFocus={{ boxShadow: "0 0 0 3px rgba(20, 18, 14, 0.06)" }}
                 />
               </div>
             </div>
             
             <div className="space-y-1">
-              <label htmlFor="email" className="block text-sm font-medium text-white">Email</label>
+              <label htmlFor="email" className="block text-sm font-medium text-foreground">Email</label>
               <div className="relative">
                 <Mail className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground w-4 h-4 pointer-events-none" />
                 <motion.input
@@ -122,14 +122,14 @@ const ContactForm = () => {
                   disabled={isSubmitting}
                   className="hud-input w-full pl-10 pr-4 py-2.5 disabled:opacity-50 text-sm"
                   placeholder="you@example.com"
-                  whileFocus={{ boxShadow: "0 0 0 2px rgba(0, 255, 136, 0.25)" }}
+                  whileFocus={{ boxShadow: "0 0 0 3px rgba(20, 18, 14, 0.06)" }}
                 />
               </div>
             </div>
           </div>
           
           <div className="space-y-1">
-            <label htmlFor="subject" className="block text-sm font-medium text-white">Subject</label>
+            <label htmlFor="subject" className="block text-sm font-medium text-foreground">Subject</label>
             <div className="relative">
               <FileText className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground w-4 h-4 pointer-events-none" />
               <motion.input
@@ -142,13 +142,13 @@ const ContactForm = () => {
                 disabled={isSubmitting}
                 className="hud-input w-full pl-10 pr-4 py-2.5 disabled:opacity-50 text-sm"
                 placeholder="Project inquiry / Job opportunity / Collaboration..."
-                whileFocus={{ boxShadow: "0 0 0 2px rgba(0, 255, 136, 0.25)" }}
+                whileFocus={{ boxShadow: "0 0 0 3px rgba(20, 18, 14, 0.06)" }}
               />
             </div>
           </div>
           
           <div className="space-y-1">
-            <label htmlFor="message" className="block text-sm font-medium text-white">Message</label>
+            <label htmlFor="message" className="block text-sm font-medium text-foreground">Message</label>
             <div className="relative">
               <MessageSquare className="absolute left-3 top-4 text-muted-foreground w-4 h-4 pointer-events-none" />
               <motion.textarea
@@ -161,7 +161,7 @@ const ContactForm = () => {
                 rows={4}
                 className="hud-input w-full pl-10 pr-4 py-2.5 resize-none disabled:opacity-50 text-sm"
                 placeholder="Tell me more about your project, your timeline, and what you're looking to achieve..."
-                whileFocus={{ boxShadow: "0 0 0 2px rgba(0, 255, 136, 0.25)" }}
+                whileFocus={{ boxShadow: "0 0 0 3px rgba(20, 18, 14, 0.06)" }}
               />
             </div>
           </div>
@@ -172,12 +172,12 @@ const ContactForm = () => {
               disabled={isSubmitting || isSubmitted}
               whileHover={{ scale: isSubmitting || isSubmitted ? 1 : 1.02 }}
               whileTap={{ scale: isSubmitting || isSubmitted ? 1 : 0.98 }}
-              className={`flex items-center justify-center w-full px-6 py-3 font-medium transition-colors [clip-path:polygon(0_8px,8px_0,calc(100%_-_8px)_0,100%_8px,100%_calc(100%_-_8px),calc(100%_-_8px)_100%,8px_100%,0_calc(100%_-_8px))] ${
+              className={`flex items-center justify-center w-full px-6 py-3 font-medium transition-colors ${
                 isSubmitted 
-                  ? "bg-green-600 text-white cursor-not-allowed" 
+                  ? "bg-success text-white cursor-not-allowed" 
                   : isSubmitting
-                  ? "bg-[#00ff88]/70 text-[#04100d] cursor-not-allowed"
-                  : "bg-[linear-gradient(90deg,#00ff88,#2dffc5)] text-[#04100d] hover:brightness-110"
+                  ? "bg-secondary text-background cursor-not-allowed"
+                  : "bg-foreground text-background hover:brightness-110"
               }`}
             >
               {isSubmitting ? (

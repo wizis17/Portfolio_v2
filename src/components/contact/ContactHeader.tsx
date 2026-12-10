@@ -10,9 +10,6 @@ const ContactHeader = () => {
       transition={{ duration: 0.5 }}
       className="text-center mb-12"
     >
-      <span className="hud-badge mb-3">
-        Looking For Work
-      </span>
       <h1 className="text-3xl md:text-4xl font-bold mb-4">
         <AnimatedText text="Let's Connect" once />
       </h1>

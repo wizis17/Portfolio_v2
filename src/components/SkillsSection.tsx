@@ -7,29 +7,29 @@ const SkillsSection = () => {
   const [activeFilter, setActiveFilter] = useState("All");
 
   const skills = [
-    { name: "JavaScript", category: "Frontend", color: "#F7DF1E", bgColor: "bg-yellow-500/20" },
-    { name: "Python", category: "AI/ML", color: "#3776AB", bgColor: "bg-blue-500/20" },
-    { name: "R-Programming", category: "AI/ML", color: "#276DC3", bgColor: "bg-blue-600/20" },
-    { name: "NextJS", category: "Frontend", color: "#000000", bgColor: "bg-gray-900/20" },
-    { name: "ReactJs", category: "Frontend", color: "#61DAFB", bgColor: "bg-cyan-500/20" },
-    { name: "HTML", category: "Frontend", color: "#E34F26", bgColor: "bg-red-500/20" },
-    { name: "CSS", category: "Frontend", color: "#1572B6", bgColor: "bg-blue-600/20" },
-    { name: "BootStrap", category: "Frontend", color: "#7952B3", bgColor: "bg-purple-600/20" },
-    { name: "Tailwind", category: "Frontend", color: "#06B6D4", bgColor: "bg-cyan-500/20" },
-    { name: "Node.JS", category: "Backend", color: "#339933", bgColor: "bg-green-600/20" },
-    { name: "Express.JS", category: "Backend", color: "#000000", bgColor: "bg-red-900/20" },
-    { name: "MongoDB", category: "Database", color: "#47A248", bgColor: "bg-green-500/20" },
-    { name: "MySQL", category: "Database", color: "#4479A1", bgColor: "bg-blue-500/20" },
-    { name: "GitHub", category: "Tool", color: "#181717", bgColor: "bg-gray-900/20" },
-    { name: "VSCode", category: "Tool", color: "#181717", bgColor: "bg-blue-900/20" },
-    { name: "Git", category: "Tool", color: "#F05032", bgColor: "bg-red-500/20" },
-    { name: "Pandas", category: "AI/ML", color: "#150458", bgColor: "bg-indigo-900/20" },
-    { name: "Numpy", category: "AI/ML", color: "#013243", bgColor: "bg-purple -900/20" },
-    { name: "Matplotlib", category: "AI/ML", color: "#11557C", bgColor: "bg-blue-700/20" },
-    { name: "OpenCV", category: "AI/ML", color: "#5C3EE8", bgColor: "bg-purple-600/20" },
-    { name: "Tensorflow", category: "AI/ML", color: "#FF6F00", bgColor: "bg-orange-600/20" },
-    { name: "Vue.JS", category: "Frontend", color: "#F24E1E", bgColor: "bg-indigo-900/20" },
-    { name: "Firebase", category: "Database", color: "#F24E1E", bgColor: "bg-red-500/20" },
+    { name: "JavaScript", category: "Frontend", color: "#F7DF1E", bgColor: "bg-secondary" },
+    { name: "Python", category: "AI/ML", color: "#3776AB", bgColor: "bg-secondary" },
+    { name: "R-Programming", category: "AI/ML", color: "#276DC3", bgColor: "bg-secondary" },
+    { name: "NextJS", category: "Frontend", color: "#000000", bgColor: "bg-secondary" },
+    { name: "ReactJs", category: "Frontend", color: "#61DAFB", bgColor: "bg-secondary" },
+    { name: "HTML", category: "Frontend", color: "#E34F26", bgColor: "bg-secondary" },
+    { name: "CSS", category: "Frontend", color: "#1572B6", bgColor: "bg-secondary" },
+    { name: "BootStrap", category: "Frontend", color: "#7952B3", bgColor: "bg-secondary" },
+    { name: "Tailwind", category: "Frontend", color: "#06B6D4", bgColor: "bg-secondary" },
+    { name: "Node.JS", category: "Backend", color: "#339933", bgColor: "bg-secondary" },
+    { name: "Express.JS", category: "Backend", color: "#000000", bgColor: "bg-secondary" },
+    { name: "MongoDB", category: "Database", color: "#47A248", bgColor: "bg-secondary" },
+    { name: "MySQL", category: "Database", color: "#4479A1", bgColor: "bg-secondary" },
+    { name: "GitHub", category: "Tool", color: "#181717", bgColor: "bg-secondary" },
+    { name: "VSCode", category: "Tool", color: "#181717", bgColor: "bg-secondary" },
+    { name: "Git", category: "Tool", color: "#F05032", bgColor: "bg-secondary" },
+    { name: "Pandas", category: "AI/ML", color: "#150458", bgColor: "bg-secondary" },
+    { name: "Numpy", category: "AI/ML", color: "#013243", bgColor: "bg-secondary" },
+    { name: "Matplotlib", category: "AI/ML", color: "#11557C", bgColor: "bg-secondary" },
+    { name: "OpenCV", category: "AI/ML", color: "#5C3EE8", bgColor: "bg-secondary" },
+    { name: "Tensorflow", category: "AI/ML", color: "#FF6F00", bgColor: "bg-secondary" },
+    { name: "Vue.JS", category: "Frontend", color: "#F24E1E", bgColor: "bg-secondary" },
+    { name: "Firebase", category: "Database", color: "#F24E1E", bgColor: "bg-secondary" },
     
   ];
 
@@ -86,8 +86,8 @@ const SkillsSection = () => {
       className="glass-panel p-8"
     >
       <div className="flex items-center justify-between mb-8">
-        <h3 className="text-2xl font-semibold flex items-center text-white tracking-[0.08em]">
-          <Code className="w-6 h-6 mr-3 text-[#00ff88]" />
+        <h3 className="text-2xl font-semibold flex items-center text-foreground">
+          <Code className="w-6 h-6 mr-3 text-foreground" />
           Technical Skills
         </h3>
       </div>
@@ -100,10 +100,10 @@ const SkillsSection = () => {
             onClick={() => setActiveFilter(category)}
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
-            className={`px-4 py-2 text-sm font-medium uppercase tracking-[0.1em] [font-family:'Share_Tech_Mono',monospace] transition-all duration-300 border [clip-path:polygon(0_6px,6px_0,calc(100%_-_6px)_0,100%_6px,100%_calc(100%_-_6px),calc(100%_-_6px)_100%,6px_100%,0_calc(100%_-_6px))] ${
+            className={`px-4 py-2 text-sm font-medium transition-all duration-300 border ${
               activeFilter === category
-                ? "bg-[#00ff88]/16 text-[#00ff88] border-[#00ff88]/55"
-                : "bg-[#071321] text-gray-300 border-[#385070] hover:bg-[#0b1a2d] hover:border-[#00d4ff]/40"
+                ? "bg-secondary text-foreground border-border"
+                : "bg-card text-muted-foreground border-border hover:bg-card hover:border-foreground/30"
             }`}
           >
             {category}
@@ -138,9 +138,9 @@ const SkillsSection = () => {
             className="flex flex-col items-center group cursor-pointer"
           >
             <motion.div
-              className={`relative w-16 h-16 ${skill.bgColor} flex items-center justify-center backdrop-blur-sm border border-[#385070] group-hover:border-[#00ff88]/50 transition-all duration-300 [clip-path:polygon(0_10px,10px_0,calc(100%_-_10px)_0,100%_10px,100%_calc(100%_-_10px),calc(100%_-_10px)_100%,10px_100%,0_calc(100%_-_10px))]`}
+              className={`relative w-16 h-16 ${skill.bgColor} flex items-center justify-center backdrop-blur-sm border border-border group-hover:border-foreground/30 transition-all duration-300`}
               whileHover={{ 
-                boxShadow: "0 10px 30px -5px rgba(0, 255, 136, 0.35)",
+                boxShadow: "0 10px 30px -5px rgba(20, 18, 14, 0.10)",
               }}
             >
               <i className={`${getSkillIcon(skill.name)} text-3xl`} style={{ color: skill.color }}></i>
@@ -153,7 +153,7 @@ const SkillsSection = () => {
             </motion.div>
             
             <motion.span
-              className="text-xs font-medium mt-3 text-center text-gray-300 group-hover:text-white transition-colors max-w-20"
+              className="text-xs font-medium mt-3 text-center text-muted-foreground group-hover:text-foreground transition-colors max-w-20"
               whileHover={{ scale: 1.05 }}
             >
               {skill.name}
@@ -164,7 +164,7 @@ const SkillsSection = () => {
 
       {filteredSkills.length === 0 && (
         <div className="text-center py-12">
-          <p className="text-gray-400">No skills found in this category.</p>
+          <p className="text-muted-foreground">No skills found in this category.</p>
         </div>
       )}
     </motion.div>

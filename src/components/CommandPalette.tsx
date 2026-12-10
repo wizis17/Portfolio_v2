@@ -157,10 +157,10 @@ const CommandPalette = ({ triggerClassName }: CommandPaletteProps) => {
       </Button>
 
       <CommandDialog open={open} onOpenChange={setOpen}>
-        <div className="border-b border-[#00ff88]/30 bg-[#050b14] px-4 py-3">
+        <div className="border-b border-border bg-card px-4 py-3">
           <div className="flex items-center justify-between gap-3">
             <div>
-              <p className="text-xs uppercase tracking-[0.22em] text-[#00ff88] [font-family:'Share_Tech_Mono',monospace]">
+              <p className="text-xs text-foreground">
                 Quick Navigation
               </p>
               <p className="text-[11px] text-muted-foreground">
@@ -172,7 +172,7 @@ const CommandPalette = ({ triggerClassName }: CommandPaletteProps) => {
         </div>
 
         <CommandInput placeholder="Type a command or search a section..." />
-        <CommandList className="max-h-[420px] bg-[#050b14]">
+        <CommandList className="max-h-[420px] bg-card">
           <CommandEmpty>No results found.</CommandEmpty>
           <CommandGroup heading="Jump to Pages">
             {pages.map((item) => (
@@ -180,7 +180,7 @@ const CommandPalette = ({ triggerClassName }: CommandPaletteProps) => {
                 key={item.label}
                 value={item.label}
                 onSelect={() => runAction(item.onSelect)}
-                className="data-[selected=true]:bg-[#00ff88]/15 data-[selected=true]:text-[#00ff88]"
+                className="data-[selected=true]:bg-secondary data-[selected=true]:text-foreground"
               >
                 {item.icon}
                 <div className="ml-3 flex flex-1 flex-col text-left">
@@ -200,7 +200,7 @@ const CommandPalette = ({ triggerClassName }: CommandPaletteProps) => {
                 key={item.label}
                 value={item.label}
                 onSelect={() => runAction(item.onSelect)}
-                className="data-[selected=true]:bg-[#00d4ff]/15 data-[selected=true]:text-[#00d4ff]"
+                className="data-[selected=true]:bg-secondary data-[selected=true]:text-foreground"
               >
                 {item.icon}
                 <div className="ml-3 flex flex-1 flex-col text-left">

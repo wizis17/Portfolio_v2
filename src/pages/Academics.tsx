@@ -1,9 +1,9 @@
 
 import { useEffect, useState } from "react";
 import Layout from "@/components/Layout";
-import { motion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import { AnimatedText } from "@/components/AnimatedText";
-import { Award, BookOpen, BriefcaseBusiness, Building2, CalendarDays, HandHeart } from "lucide-react";
+import { BookOpen, BriefcaseBusiness, HandHeart } from "lucide-react";
 import EducationCard from "@/components/EducationCard";
 import CertificationCard from "@/components/CertificationCard";
 
@@ -17,8 +17,8 @@ const Academics = () => {
   const education = [
     {
       id: 1,
-      institution: "Royal University of Phnom Penh ",
-      degree: "Bachelor of Information Technology Engineering (ITE).",
+      institution: "Royal University of Phnom Penh",
+      degree: "Bachelor of Information Technology Engineering (ITE)",
       field: "Computer Science & Engineering (Specialization in AI & ML)",
       duration: "2024 - Present",
       location: "Phnom Penh, Cambodia",
@@ -71,9 +71,9 @@ const Academics = () => {
     },
     {
       id: 4,
-      name: "Cambodia Robotics Olympiad 2025",
+      name: "Cambodia Robotics Olympiad",
       issuer: "STEM",
-      date: "",
+      date: "2025",
       description: "",
       category: "Volunteer"
     },
@@ -87,27 +87,36 @@ const Academics = () => {
     },
     {
       id: 6,
-      name: "EU- Manpower 2025",
+      name: "EU-Manpower",
       issuer: "Team2",
-      date: "",
+      date: "2025",
       description: "",
       category: "volunteer"
     },
     {
       id: 7,
-      name: "CamSTEMFest 2026",
+      name: "CamSTEMFest",
       issuer: "STEM",
-      date: "",
+      date: "2026",
       description: "",
       category: "volunteer"
     },
     {
       id: 8,
-      name: "ICIA 2026",
+      name: "ICIA",
       issuer: "STEM",
-      date: "",
+      date: "2026",
       description: "",
       category: "volunteer"
+    },
+    {
+      id: 9,
+      name: "Software Developer Intern",
+      issuer: "Startup company",
+      date: "July 2026 – Present",
+      description:
+        "Contributing to an HR management system: payroll workflows, salary setup, monthly incentives, payroll history, and dashboard/navigation improvements, collaborating through Git branches and pull requests.",
+      category: "Job"
     },
   ];
 
@@ -144,12 +153,9 @@ const Academics = () => {
             transition={{ duration: 0.5 }}
             className="text-center mb-16"
           >
-            <span className="hud-badge mb-4">
-              Academics
-            </span>
             <h1 className="text-3xl md:text-4xl font-bold mb-8 leading-relaxed">
               Education{""}
-              <span className="inline-block border border-[#00d4ff]/55 bg-[#041321] text-[#00d4ff] px-3 py-1">Background</span>{" "}
+              <span className="inline-block rounded-lg border border-border bg-card text-foreground px-3 py-1">Background</span>{" "}
             </h1>
             <div className="max-w-3xl mx-auto">
               <p className="text-lg text-muted-foreground">
@@ -169,34 +175,36 @@ const Academics = () => {
               Education
             </motion.h2>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-              {education.map((edu, index) => (
-                <EducationCard
-                  key={edu.id}
-                  institution={edu.institution}
-                  degree={edu.degree}
-                  field={edu.field}
-                  duration={edu.duration}
-                  location={edu.location}
-                  cgpa={edu.cgpa}
-                  details={edu.details}
-                  index={index}
-                />
+            <ol className="relative mx-auto max-w-3xl space-y-6 border-l border-border pl-6 md:pl-8">
+              {education.map((edu) => (
+                <li key={edu.id} className="relative">
+                  <span className="absolute -left-[31px] top-7 h-3 w-3 rounded-full border-2 border-background bg-foreground/70 md:-left-[39px]" />
+                  <EducationCard
+                    institution={edu.institution}
+                    degree={edu.degree}
+                    field={edu.field}
+                    duration={edu.duration}
+                    location={edu.location}
+                    cgpa={edu.cgpa}
+                    grade={edu.grade}
+                    details={edu.details}
+                  />
+                </li>
               ))}
-            </div>
+            </ol>
           </div>
 
           {/* Certifications */}
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.9 }}
+            transition={{ duration: 0.4, delay: 0.3 }}
           >
             <h2 className="text-3xl font-bold mb-8 text-center">Certifications</h2>
             
             {/* Filter Buttons */}
             <div className="flex justify-center mb-12">
-              <div className="inline-flex flex-wrap gap-3 bg-[#071220]/80 border border-[#00d4ff]/35 p-2">
+              <div className="inline-flex flex-wrap gap-3 rounded-lg bg-card border border-border p-2">
                 {categories.map((category) => (
                   (() => {
                     const Icon = categoryIcons[category as keyof typeof categoryIcons];
@@ -206,10 +214,10 @@ const Academics = () => {
                         onClick={() => setSelectedCategory(category)}
                         whileHover={{ scale: 1.05 }}
                         whileTap={{ scale: 0.95 }}
-                        className={`inline-flex items-center gap-2 px-6 py-2 text-sm font-medium uppercase tracking-[0.1em] [font-family:'Share_Tech_Mono',monospace] transition-all [clip-path:polygon(0_7px,7px_0,calc(100%_-_7px)_0,100%_7px,100%_calc(100%_-_7px),calc(100%_-_7px)_100%,7px_100%,0_calc(100%_-_7px))] ${
+                        className={`inline-flex items-center gap-2 px-6 py-2 text-sm font-medium transition-all ${
                           selectedCategory === category
-                            ? "bg-[#00ff88]/16 text-[#00ff88] border border-[#00ff88]/55"
-                            : "text-muted-foreground border border-[#385070] hover:text-foreground hover:border-[#00d4ff]/50 hover:bg-[#0a1a2d]"
+                            ? "rounded-lg bg-secondary text-foreground border border-border"
+                            : "text-muted-foreground rounded-lg border border-border hover:text-foreground hover:border-foreground/30 hover:bg-card"
                         }`}
                       >
                         <Icon className="h-4 w-4" />
@@ -221,45 +229,35 @@ const Academics = () => {
               </div>
             </div>
             
+            <AnimatePresence mode="wait" initial={false}>
+            <motion.div
+              key={selectedCategory}
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.18, ease: "easeOut" }}
+            >
             {selectedCategory === "Volunteer" ? (
-              <motion.div 
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5 }}
-                className="max-w-4xl mx-auto border border-[#00d4ff]/20 bg-[#041321]/50 backdrop-blur-sm"
-              >
-                <div className="flex flex-col">
-                  {filteredCertifications.map((cert) => (
-                    <div 
-                      key={cert.id} 
-                      className="flex items-start gap-4 p-6 md:p-8 border-b border-[#00d4ff]/10 last:border-b-0 hover:bg-[#00d4ff]/[0.02] transition-colors"
-                    >
-                      <div className="border border-[#00ff88]/30 bg-[#00ff88]/10 p-2 shrink-0">
-                        <Award className="h-5 w-5 text-[#00ff88]" />
+              <ul className="mx-auto max-w-2xl divide-y divide-border rounded-2xl border border-border bg-card">
+                {[...filteredCertifications]
+                  .sort((a, b) => b.date.localeCompare(a.date))
+                  .map((cert) => (
+                    <li key={cert.id} className="flex items-center gap-4 px-5 py-4">
+                      <div className="shrink-0 rounded-lg border border-border bg-secondary p-2">
+                        <HandHeart className="h-4 w-4 text-foreground" />
                       </div>
-                      
-                      <div className="flex-1">
-                        <h3 className="text-base md:text-lg font-bold text-foreground tracking-wide mb-2">
-                          {cert.name}
-                        </h3>
-                        
-                        <div className="flex flex-wrap items-center gap-4 text-xs md:text-sm text-muted-foreground font-mono">
-                          <span className="inline-flex items-center gap-1.5 hover:text-[#00d4ff] transition-colors">
-                            <Building2 className="h-3.5 w-3.5" />
-                            {cert.issuer}
-                          </span>
-                        </div>
-                        
-                        {cert.description && (
-                          <p className="mt-4 text-sm text-foreground/70 leading-relaxed max-w-3xl">
-                            {cert.description}
-                          </p>
-                        )}
+                      <div className="min-w-0 flex-1">
+                        <h3 className="font-semibold text-foreground">{cert.name}</h3>
+                        <p className="text-sm text-muted-foreground">{cert.issuer}</p>
                       </div>
-                    </div>
+                      {cert.date && (
+                        <span className="shrink-0 rounded-md border border-border bg-secondary px-2.5 py-1 text-xs font-medium text-muted-foreground">
+                          {cert.date}
+                        </span>
+                      )}
+                    </li>
                   ))}
-                </div>
-              </motion.div>
+              </ul>
             ) : (
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 {filteredCertifications.map((cert, index) => (
@@ -276,14 +274,12 @@ const Academics = () => {
             )}
             
             {filteredCertifications.length === 0 && (
-              <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                className="text-center py-12 text-muted-foreground"
-              >
+              <div className="text-center py-12 text-muted-foreground">
                 No certifications found in this category.
-              </motion.div>
+              </div>
             )}
+            </motion.div>
+            </AnimatePresence>
           </motion.div>
         </div>
       </section>

@@ -17,7 +17,7 @@ const SkillCard = ({ icon: Icon, title, description, className = "" }: SkillCard
       transition={{ type: "spring", stiffness: 300 }}
     >
       <div className="flex items-center mb-2">
-        <Icon className="w-5 h-5 mr-2 text-teal-400" />
+        <Icon className="w-5 h-5 mr-2 text-muted-foreground" />
         <h3 className="text-xl font-semibold">{title}</h3>
       </div>
       <p className="text-sm text-muted-foreground">{description}</p>

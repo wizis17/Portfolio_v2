@@ -12,7 +12,7 @@ const PrintableResume = () => {
     link.href = "/resume.pdf";
     
     // Set the download attribute to suggest a filename
-    link.download = "resume.pdf";
+    link.download = "Tang_KavTheng_Software_Developer_CV.pdf";
     
     // Append the link to the document
     document.body.appendChild(link);
